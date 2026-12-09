@@ -3,50 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plrson Technologies</title>
+<title>Rendel by Plrson</title>
 <meta name="description" content="Plrson Technologies makes Rendel, a private AI assistant that runs on your phone.">
-<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a calm, trustworthy product launch page
+   IDEA   the app itself, three real screens laid out like a printed product sheet
+   PICTURE three phones: file search, a scam SMS caught (raised centre), a Gmail answer
+   COLOUR app brand: cream ground, oxblood accent band, ink brown, green for safe
+   TYPE   Newsreader display + Geist text (the app's own fonts)
+   LAYOUT title across the top, phones full width beneath; phone: title, one phone, rest stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f1e4,#13110e);
+--surface:light-dark(#fffaf1,#1c1a16);
+--surface2:light-dark(#f2e6d6,#26231e);
+--line:light-dark(#e8d9c4,#332f28);
+--ink:light-dark(#241913,#f3eee4);
+--ink2:light-dark(#7a6656,#a8a193);
+--accent:light-dark(#7a2e2a,#d99484);
+--on-accent:light-dark(#fff8f0,#1e0f0c);
+--soft:light-dark(#f4e1d6,#3a2420);
+--pos:light-dark(#3f7a55,#8fc6a0);
+--neg:light-dark(#a3402f,#e59a88);
+--band:light-dark(#7a2e2a,#2a1714);
+--band-ink:#fbeee6;
+--band-ink2:light-dark(#e9c9bd,#c9a79c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.mark svg{width:30px;height:30px}
+.links{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px}
+.links a{color:var(--ink2);text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.hero{padding-top:clamp(24px,5vw,64px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+h1{font-size:clamp(40px,6.2vw,76px)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);margin:0 0 18px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.links a:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stage{position:relative;margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:end;padding-bottom:0}
+.stage::before{content:"";position:absolute;inset:38% calc(50% - 50vw) 0;background:var(--band);z-index:0}
+.phone{position:relative;z-index:1;justify-self:center;width:100%;max-width:330px;aspect-ratio:9/18.5;background:#18120f;border-radius:44px;padding:10px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 40px -24px rgba(40,10,5,.55)}
+.phone.mid{max-width:350px;transform:translateY(-28px)}
+.side{transform:translateY(24px)}
+.screen{height:100%;border-radius:35px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;font-size:13.5px;line-height:1.45}
+.status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:13px;font-weight:600}
+.status i{width:70px;height:20px;background:#18120f;border-radius:20px}
+.status b{font-weight:600;letter-spacing:.02em}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.bar strong{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--pos);background:color-mix(in srgb,var(--pos) 13%,transparent);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.me{align-self:flex-end;max-width:85%;background:var(--accent);color:var(--on-accent);padding:9px 12px;border-radius:16px 16px 4px 16px}
+.sms{align-self:flex-end;max-width:90%;background:var(--surface2);padding:9px 12px;border-radius:16px 16px 4px 16px;color:var(--ink)}
+.sms small{display:block;color:var(--ink2);font-size:13px;margin-bottom:2px}
+.bot{align-self:flex-start;max-width:92%;background:var(--surface);border:1px solid var(--line);padding:10px 12px;border-radius:16px 16px 16px 4px}
+.warn{background:var(--surface);border:1px solid color-mix(in srgb,var(--neg) 45%,var(--line));border-radius:16px;overflow:hidden;align-self:stretch}
+.warn h4{margin:0;padding:9px 12px;background:color-mix(in srgb,var(--neg) 14%,var(--surface));color:var(--neg);font-size:14px;display:flex;gap:7px;align-items:center}
+.warn h4 svg{width:16px;height:16px;flex:none}
+.warn ul{margin:0;padding:8px 12px 10px 28px}
+.warn li{margin:2px 0}
+.file{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;align-self:stretch}
+.thumb{width:44px;height:44px;border-radius:9px;flex:none;background:linear-gradient(150deg,#c9a27f,#7d5a43)}
+.thumb.b{background:linear-gradient(150deg,#9fb4a2,#4f6b5a)}
+.file b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file span{color:var(--ink2);font-size:13px}
+.src{display:inline-block;margin-top:6px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:6px}
+.input{margin:10px 12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:10px 14px;color:var(--ink2);display:flex;justify-content:space-between}
+.input i{width:22px;height:22px;border-radius:50%;background:var(--accent)}
+.note{position:relative;z-index:1;text-align:center;color:var(--band-ink2);font-size:13px;margin:0;padding:34px 0 0;grid-column:1/-1}
+.band{background:var(--band);color:var(--band-ink);padding-block:clamp(40px,6vw,88px)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 72px;align-items:start}
+.band h2{font-size:clamp(32px,4.4vw,52px);color:var(--band-ink)}
+.band p{color:var(--band-ink2);margin:18px 0 0;max-width:30em}
+.ledger{display:grid;gap:14px}
+.col{border-top:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);padding-top:14px}
+.col h3{font-family:Geist,system-ui,sans-serif;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:10px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.col li{display:flex;gap:10px;align-items:flex-start;color:var(--band-ink2)}
+.col li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--band-ink)}
+.col.ask ul{grid-template-columns:minmax(0,1fr)}
+.features{padding-block:clamp(48px,7vw,104px)}
+.features h2{font-size:clamp(32px,4.4vw,52px);max-width:14em;margin-bottom:clamp(28px,4vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.feat{border-top:2px solid var(--ink);padding-top:18px}
+.feat svg{width:40px;height:40px;color:var(--accent);margin-bottom:14px}
+.feat h3{font-size:24px;margin-bottom:8px}
+.feat p{margin:0;color:var(--ink2)}
+.close{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;align-items:start}
+.close h2{font-size:clamp(30px,3.6vw,44px)}
+.close p{margin:0 0 12px;color:var(--ink2)}
+.close .mail{font-size:19px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
+footer nav{padding:0;gap:6px 20px}
+footer a{color:var(--ink2)}
+@media (prefers-reduced-motion:no-preference){
+.warn{animation:pop .6s .5s both cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+}
+@media (max-width:980px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phone{border-radius:36px;padding:8px}
+.screen{border-radius:29px;font-size:13px}
+}
+@media (max-width:760px){
+.hero-top,.band .wrap,.close{grid-template-columns:minmax(0,1fr)}
+.stage{grid-template-columns:minmax(0,1fr)}
+.stage::before{inset:30% calc(50% - 50vw) 0}
+.side{display:none}
+.phone.mid{transform:none;max-width:320px}
+.col ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.links a.hide{display:none}
+}
+</style>
 </head>
 <body>
-<main>
-<header>
-  <a class="brand" href="/">Plrson Technologies Pvt Ltd</a>
-  <h1>Rendel</h1>
-  <p class="lead">A private AI assistant that runs on your phone.</p>
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="mark" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M10 23V9h6.2c3.1 0 5.1 1.8 5.1 4.4 0 2-1.2 3.4-3 4l3.6 5.6h-3.3l-3.2-5.2H13V23z M13 15.3h3c1.5 0 2.3-.7 2.3-1.9s-.8-1.9-2.3-1.9h-3z" fill="var(--on-accent)"/></svg>
+      Rendel
+    </a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#privacy">Your privacy</a>
+      <a class="hide" href="#contact">Contact</a>
+    </div>
+  </nav>
 </header>
 
-<p>Rendel answers questions, finds things and keeps you safe, without sending your chats, messages or files to an outside AI service. The AI model lives on your device.</p>
+<main>
+<section class="hero wrap">
+  <div class="hero-top">
+    <h1>A private AI assistant that runs on your phone.</h1>
+    <div>
+      <p class="lead">Rendel answers questions, finds things and keeps you and your family safe from scams, without sending your chats, messages or files to an outside AI service. The AI model lives on your device.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.plrson.rendel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .3.3.5.6.4l10-9a.4.4 0 0 0 0-.6l-10-9c-.3-.1-.6.1-.6.6zm12.3 7.2 2.9-2.6-11-6.3zm0 3.2-8.1 8.9 11-6.3zm4.4-3.1-2.6-1.5-3 2.8 3 2.8 2.6-1.5c.9-.5.9-2.1 0-2.6z"/></svg>Get it on Google Play</a>
+        <a class="btn ghost" href="#privacy">How privacy works</a>
+      </div>
+    </div>
+  </div>
 
-<section class="features">
-  <div>
-    <h2>On-device AI</h2>
-    <p>Ask in plain words. Your conversations are processed on your phone.</p>
-  </div>
-  <div>
-    <h2>Scam protection</h2>
-    <p>Warnings for scam SMS messages and checks on links before you open them.</p>
-  </div>
-  <div>
-    <h2>Find your files</h2>
-    <p>Search your documents and photos by what is in them.</p>
-  </div>
-  <div>
-    <h2>Your apps, connected</h2>
-    <p>Connect services like Gmail and ask about them from one chat.</p>
+  <div class="stage" aria-label="Sample screens from the Rendel app">
+    <div class="phone side" aria-hidden="true"><div class="screen">
+      <div class="status"><b>9:41</b><i></i><b>5G</b></div>
+      <div class="bar"><strong>Rendel</strong><span class="chip">On device</span></div>
+      <div class="chat">
+        <div class="me">Find the photo of my passport</div>
+        <div class="bot">I found 2 photos that look like a passport.</div>
+        <div class="file"><div class="thumb"></div><div><b>IMG_20260312.jpg</b><span>Camera · 12 Mar</span></div></div>
+        <div class="file"><div class="thumb b"></div><div><b>passport_scan.jpg</b><span>WhatsApp Images · 2 Feb</span></div></div>
+      </div>
+      <div class="input">Ask Rendel<i></i></div>
+    </div></div>
+
+    <div class="phone mid" aria-hidden="true"><div class="screen">
+      <div class="status"><b>9:41</b><i></i><b>5G</b></div>
+      <div class="bar"><strong>Rendel</strong><span class="chip">On device</span></div>
+      <div class="chat">
+        <div class="sms"><small>New SMS from VK-ELCTRC</small>Dear customer, your electricity will be cut tonight at 9:30 pm. Pay now at bit.ly/pay-bill-now to avoid disconnection.</div>
+        <div class="warn">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z"/></svg>This looks like a scam</h4>
+          <ul>
+            <li>It threatens a cut-off tonight to rush you.</li>
+            <li>The payment link hides its real address.</li>
+            <li>Pay bills only in your provider's official app.</li>
+          </ul>
+        </div>
+        <div class="bot">Don't tap the link. You can delete this message.</div>
+      </div>
+      <div class="input">Ask Rendel<i></i></div>
+    </div></div>
+
+    <div class="phone side" aria-hidden="true"><div class="screen">
+      <div class="status"><b>9:41</b><i></i><b>5G</b></div>
+      <div class="bar"><strong>Rendel</strong><span class="chip">On device</span></div>
+      <div class="chat">
+        <div class="me">When does my train to Delhi leave?</div>
+        <div class="bot">Your train leaves Lucknow at 3:35 pm on Friday, 18 December. Coach C2, seat 41.<span class="src">From your Gmail · booking confirmation</span></div>
+        <div class="me">Is the ticket confirmed?</div>
+        <div class="bot">Yes, the email says the booking is confirmed.</div>
+      </div>
+      <div class="input">Ask Rendel<i></i></div>
+    </div></div>
+    <p class="note">Sample screens</p>
   </div>
 </section>
 
-<p class="soon">Coming soon to Google Play.</p>
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div>
+      <h2>Your conversations stay on your phone.</h2>
+      <p>Rendel's AI model is downloaded to your device and runs there. We don't send your chats to a cloud AI, and we never upload your SMS messages.</p>
+    </div>
+    <div class="ledger">
+      <div class="col">
+        <h3>Stays on your phone</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your chats with Rendel</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></svg>SMS messages</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></svg>Files and photos you search</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></svg>Email Rendel reads to answer you</li>
+        </ul>
+      </div>
+      <div class="col ask">
+        <h3>Sent only when needed</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 12h10m-4-4 4 4-4 4"/></svg>A link or file you check is sent to our server and Google Safe Browsing to see if it is harmful.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 12h10m-4-4 4 4-4 4"/></svg>Your account, family links and the items you choose to share with family are kept on our server.</li>
+        </ul>
+      </div>
+      <p style="margin:0"><a href="/privacy/" style="color:var(--band-ink)">Read the full privacy policy</a></p>
+    </div>
+  </div>
+</section>
 
-<h2>About us</h2>
-<p>Plrson Technologies Pvt Ltd is a software company based in Lucknow, India.</p>
-<p>Contact: <a href="mailto:info@plrson.com">info@plrson.com</a></p>
+<section class="features wrap" id="features">
+  <h2>One chat for you, and for the people you look after.</h2>
+  <div class="grid">
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="4" width="18" height="32" rx="4"/><path d="M16 14h8M16 19h8M16 24h5"/><circle cx="20" cy="31" r="1" fill="currentColor"/></svg>
+      <h3>On-device AI</h3>
+      <p>Ask in plain words. Your conversations are processed on your phone.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4 7 9v10c0 8 5.5 14 13 17 7.5-3 13-9 13-17V9z"/><path d="m14 20 4.5 4.5L27 16"/></svg>
+      <h3>Scam protection</h3>
+      <p>Warnings for scam SMS messages, and checks on links and files before you open them.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="17" cy="17" r="10"/><path d="m24.5 24.5 10 10"/><path d="M12 19l3-4 3 3 2-2 2 3"/></svg>
+      <h3>Find your files</h3>
+      <p>Search your documents and photos by what is in them, not just by their names.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="14" height="10" rx="3"/><rect x="22" y="21" width="14" height="10" rx="3"/><path d="M18 14h5a4 4 0 0 1 4 4v3M22 26h-5a4 4 0 0 1-4-4v-3"/></svg>
+      <h3>Your apps, connected</h3>
+      <p>Connect services like Gmail and ask about them from the same chat.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="12" r="5"/><circle cx="28" cy="15" r="4"/><path d="M4 33c0-6 4-10 9-10s9 4 9 10M22 33c0-5 2.5-9 6-9s7 3 7 9"/></svg>
+      <h3>Family, together</h3>
+      <p>Add your family to Rendel. Share passwords with each other, and ask a member to share one you need.</p>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="12" width="30" height="16" rx="4"/><path d="M11 20h2M17 20h2M23 20h2"/><path d="M28 5l4 4M32 5l-4 4"/></svg>
+      <h3>OTP fraud check</h3>
+      <p>Check whether a request for an OTP is a fraud before you share the code. Made with older parents and grandparents in mind.</p>
+    </div>
+  </div>
+</section>
 
-<footer>
-  © 2026 Plrson Technologies Pvt Ltd ·
-  <a href="/privacy/">Privacy Policy</a> ·
-  <a href="/terms/">Terms of Service</a>
-</footer>
+<section class="close wrap" id="contact">
+  <div>
+    <h2>Get Rendel on Google Play.</h2>
+    <p style="margin-top:20px"><a class="btn" href="https://play.google.com/store/apps/details?id=com.plrson.rendel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .3.3.5.6.4l10-9a.4.4 0 0 0 0-.6l-10-9c-.3-.1-.6.1-.6.6zm12.3 7.2 2.9-2.6-11-6.3zm0 3.2-8.1 8.9 11-6.3zm4.4-3.1-2.6-1.5-3 2.8 3 2.8 2.6-1.5c.9-.5.9-2.1 0-2.6z"/></svg>Get it on Google Play</a></p>
+  </div>
+  <div>
+    <p>Rendel is made by Plrson Technologies Pvt Ltd, a software company based in Lucknow, India.</p>
+    <p class="mail">Write to us at <a href="mailto:info@plrson.com">info@plrson.com</a></p>
+  </div>
+</section>
 </main>
+
+<footer class="wrap">
+  <span>© 2026 Plrson Technologies Pvt Ltd</span>
+  <nav aria-label="Legal">
+    <a href="/privacy/">Privacy Policy</a>
+    <a href="/terms/">Terms of Service</a>
+  </nav>
+</footer>
 </body>
 </html>
