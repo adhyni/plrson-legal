@@ -14,45 +14,59 @@
 <header>
   <a class="brand" href="/">Plrson Technologies Pvt Ltd</a>
   <h1>Rendel Privacy Policy</h1>
-  <p class="updated">Last updated: 10 December 2026</p>
+  <p class="updated">Last updated: 16 December 2026</p>
 </header>
 
 <p>Plrson Technologies Pvt Ltd ("we", "us") makes the Rendel app. This policy explains what data Rendel uses and why.</p>
 
 <h2>All AI runs on your phone</h2>
-<p>Your chats, emails, messages and files are processed by an AI model on your device. They are not sent to us or to any outside AI service.</p>
+<p>Your chats, messages and files are processed by an AI model on your device. They are not sent to any outside AI service. They are not sent to us either, unless you choose to <a href="#reports">report an AI answer</a>.</p>
 
 <h2>What stays on your phone</h2>
 <ul>
-  <li><strong>SMS:</strong> read on your phone only, to warn you about scam messages and to label money transactions. SMS messages are never uploaded.</li>
-  <li><strong>Files and photos:</strong> searched and described on your phone, if you turn on file access.</li>
-  <li><strong>Microphone:</strong> used only when you speak to Rendel.</li>
-  <li><strong>Saved passwords:</strong> stored on your phone if you use Rendel as your password manager.</li>
+  <li><strong>SMS:</strong> read on your phone only, if you allow it, to warn you about scam messages and to label money transactions. SMS messages are not uploaded. The one exception is a message you choose to send to your family with <a href="#family">Ask family</a>.</li>
+  <li><strong>Files and photos:</strong> searched, described and checked on your phone, if you turn on file access or share a file with Rendel.</li>
+  <li><strong>Saved passwords:</strong> stored on your phone if you use Rendel as your password manager. They leave it only if you share one with your family.</li>
+  <li><strong>App check:</strong> if you turn it on, Rendel looks at the apps installed on your phone for signs of risk. The list of apps stays on your phone.</li>
+  <li><strong>Call forwarding alert:</strong> if you turn it on, Rendel sees only whether call forwarding is on or off, so it can warn you. It does not see your calls or contacts.</li>
 </ul>
+
+<h2>Voice</h2>
+<p>Rendel uses the microphone only when you speak to it. Your phone's own speech service, such as Google's, turns your speech into text. That service may send the audio to its provider, under the provider's privacy policy. We do not receive or keep the audio.</p>
 
 <h2>What we keep on our server</h2>
 <ul>
-  <li>Your email address, sign-in sessions and device details</li>
-  <li>Which services you have connected, and the access tokens for them</li>
-  <li>Family links you set up, and items you choose to share with family members</li>
-  <li>Your subscription status and usage counts</li>
+  <li>Your name, email address and sign-in sessions</li>
+  <li>Your phone's public key and notification token, used to deliver family items</li>
+  <li>Who is in your family, and locked family items waiting to be delivered</li>
+  <li>Your subscription status and usage counts, such as how many links you checked this month</li>
+  <li>AI answers you report, for up to 90 days</li>
   <li>A security log of account actions</li>
 </ul>
 
-<h2>Gmail</h2>
-<p>If you connect Gmail, your phone reads your email straight from Google, only when you ask about it. Your emails are never sent to our server. Our server keeps the Gmail permission you gave and passes your phone a short-lived key, valid for about an hour, to read your mail.</p>
-<p>On your phone, Rendel sorts your emails into spam, promotions and other. It shows a whole email when you open it, with images off until you choose to show them. It also does what you ask, such as moving emails to Trash or Spam, or unsubscribing from mailing lists. Rendel keeps only these on your phone: how each email was sorted, the senders you unsubscribed from, and, in saved chats, the sender and subject of emails it listed. Whole emails are not saved.</p>
-<p>To unsubscribe, only the sender's unsubscribe link is sent to our server. The server checks that the link is safe. Then it either sends the unsubscribe request itself, or lets your phone open the sender's unsubscribe page so you can confirm there. Links you tap inside an email are checked the same way. You can disconnect Gmail at any time.</p>
-<p>Rendel's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Gmail data for advertising, we do not sell it, and no person reads it.</p>
+<h2 id="reports">Reporting an AI answer</h2>
+<p>You can report an AI answer in the chat. The report has the answer, your reason, your question, a note if you add one, and the app version. You see the question and the answer before you send it, and you can leave your question out. The rest of your chat is not sent. You need to be signed in to report, and the report is linked to your account.</p>
+<p>We read reports to make Rendel's answers safer and better. They are deleted after 90 days, or straight away if you delete your account.</p>
 
-<h2>Link and file checks</h2>
-<p>When you check a link or a file, including unsubscribe links and links you tap in an email, the link or file details are sent to our server and to Google Safe Browsing (Web Risk) to see whether it is harmful.</p>
+<h2 id="family">Family</h2>
+<p>You choose who is in your family and what you send them. This can be an SMS you pick with Ask family, an answer to a family member, or a password you share. If you turn on family alerts, your family also gets a short note when Rendel shows you a serious warning. The note never includes the SMS, code or link.</p>
+<p>Each item is locked on your phone so that only the family member's phone can open it. Our server passes it on, cannot read it, and removes it once their phone has collected it. Rendel does not send an SMS that has a one-time code to anyone.</p>
+
+<h2>Link checks</h2>
+<p>When Rendel checks a link, your phone sends the link to our server. If the link came in an SMS, the sender's name or number is sent too, but never the message. To see whether the link is harmful, our server asks Google Safe Browsing (Web Risk). It may also look up the website's name in public registration and certificate records, and contact the website itself.</p>
+<p>We keep a count of how many links you check each month, not a list of them. Results are held in our server's memory for up to 6 hours. Our server log keeps a shortened form of each link, with codes that could be personal removed.</p>
+
+<h2>File checks</h2>
+<p>Files are checked on your phone. The file and its details are not sent to us or to Google.</p>
 
 <h2>Services we use</h2>
 <ul>
-  <li><strong>Google AdMob:</strong> shows ads in the free version. Where required, you are asked for consent first.</li>
+  <li><strong>Google AdMob:</strong> shows ads in the free version. Google may use your phone's advertising ID and details about your device for this. Where required, you are asked for consent first.</li>
   <li><strong>Google Play Billing:</strong> handles subscriptions. We never see your card details.</li>
-  <li><strong>Firebase Cloud Messaging:</strong> delivers notifications.</li>
+  <li><strong>Firebase Cloud Messaging and Remote Config:</strong> deliver notifications and the app's ad settings.</li>
+  <li><strong>Google Safe Browsing (Web Risk):</strong> checks links.</li>
+  <li><strong>Google ML Kit:</strong> scans documents and reads text from pictures on your phone. Google may collect technical information about how it performs, but not your documents.</li>
+  <li><strong>Hugging Face:</strong> the AI model is downloaded from its website. It sees your internet address, as any website does, but nothing about your chats.</li>
 </ul>
 
 <h2>We do not sell your data</h2>
@@ -65,7 +79,7 @@
 <p>Data is encrypted in transit, and access to our servers is restricted.</p>
 
 <h2>Children</h2>
-<p>Rendel is not meant for anyone under 18 without the consent of a parent or guardian.</p>
+<p>Rendel is for people aged 13 or older.</p>
 
 <h2>Changes to this policy</h2>
 <p>We will post updates on this page and tell you in the app about important changes.</p>
