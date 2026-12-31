@@ -27,16 +27,23 @@
   <li>A user ID for your account</li>
 </ul>
 
-<h2>What we keep in the cloud</h2>
-<p>Your game progress is saved in Google's Firebase Cloud Firestore under your user ID:</p>
+<h2>What we keep on our server</h2>
+<p>Your game progress is saved on our own server, run for us on Amazon Web Services (AWS) in India, under your user ID:</p>
 <ul>
   <li>The case and scene you have reached, and the scenes you have finished</li>
   <li>How many coins you have bought and spent</li>
   <li>The detective outfits you own and the one you wear</li>
-  <li>Whether you bought No Ads</li>
+  <li>Whether you bought No Ads, and a record of each purchase (see Purchases)</li>
   <li>When your progress was last saved</li>
 </ul>
-<p>Only your own account can read or change this record. Coins you buy are added by our server after Google Play confirms the purchase.</p>
+<p>Only your own account can read or change this record. The game sends your progress over an encrypted connection, together with proof of your sign-in from Firebase, so our server knows it is yours.</p>
+
+<h2>Daily cases and the leaderboard</h2>
+<p>When you play a daily case, our server keeps the date, when you started and finished, how long you took, how many hints you used, your score, and your streak of days solved. These are used to show the leaderboard and your own results.</p>
+<p>On the leaderboard other players see a made-up detective name, never your real name or email address. You can change it to a name you choose on the Leaderboard page; please don't use your real name or anything offensive. Other players also see your time, score and number of cases solved next to that name.</p>
+
+<h2>Notifications</h2>
+<p>If you turn on daily reminders, the game asks your phone's permission and uses Google's Firebase Cloud Messaging to tell you when a new daily case is ready. Your phone joins a group for your language and reminder time, and our server sends one message to that group. Our server does not keep your phone's notification token. You can turn reminders off on the Daily page or in your phone's settings.</p>
 
 <h2>What stays on your phone</h2>
 <p>A copy of your progress, so you can keep playing when the connection drops, and your settings (language and graphics level).</p>
@@ -56,20 +63,19 @@
 <p>Detective Desk shows ads through Google AdMob: a banner, an ad between scenes, and an optional video you can watch for a free hint. Google may use your phone's advertising ID, approximate location (based on your internet address), device details and how you interact with ads, to show and measure ads. Where the law requires it, you are asked for consent first, and you can choose not to see personalised ads. You can also reset or delete your advertising ID in your phone's settings. If you buy No Ads, the game stops showing ads.</p>
 
 <h2>Purchases</h2>
-<p>Coins and No Ads are bought through Google Play Billing. Google handles the payment, and we never see your card or payment details. Our server receives the order ID, the item bought and the purchase token from Google Play, checks the purchase with Google, and keeps a record of it with your user ID so the same purchase is never counted twice.</p>
+<p>Coins and No Ads are bought through Google Play Billing. Google handles the payment, and we never see your card or payment details. When Google Play confirms the payment, the game adds your coins and sends our server the item bought and a fingerprint of the purchase (a one-way code made from Google's purchase token, which cannot be turned back into it). Our server keeps this with your user ID and the date, so the same purchase is never counted twice and your coins come back if you change phones.</p>
 
 <h2>Services we use</h2>
 <ul>
   <li><strong>Google Play Games Services:</strong> signs you in with your Play Games profile.</li>
   <li><strong>Firebase Authentication:</strong> handles Play Games and Google sign-in.</li>
-  <li><strong>Firebase Cloud Firestore:</strong> stores your game progress.</li>
-  <li><strong>Cloud Functions for Firebase:</strong> checks purchases with Google Play and adds your coins.</li>
+  <li><strong>Firebase Cloud Messaging:</strong> sends daily case reminders, if you turn them on.</li>
   <li><strong>Firebase Crashlytics:</strong> sends us crash reports.</li>
   <li><strong>Firebase App Check and Google Play Integrity:</strong> check that requests come from the real Detective Desk app, to prevent abuse.</li>
   <li><strong>Google AdMob and the User Messaging Platform:</strong> show ads and ask for your ad consent.</li>
   <li><strong>Google Play Billing:</strong> handles purchases.</li>
 </ul>
-<p>These services are run by Google, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+<p>These services are run by Google, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Our own server, which keeps your progress, purchases and daily results, runs on Amazon Web Services, which stores the data for us and does not use it for anything else.</p>
 
 <h2>We do not sell your data</h2>
 <p>We do not sell or rent your personal data to anyone.</p>
